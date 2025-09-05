@@ -1,109 +1,121 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="MauiAppHotel.Views.ContratacaoHospedagem"
-             NavigationPage.HasNavigationBar="False">
+<ContentPage
+    x:Class="MauiAppHotel.Views.ContratacaoHospedagem"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    NavigationPage.HasNavigationBar="False">
 
     <ContentPage.Background>
         <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
-            <GradientStop Color="Purple" Offset="0.3" />
-            <GradientStop Color="Blue" Offset="1.1" />
+            <GradientStop Offset="0.3" Color="Purple" />
+            <GradientStop Offset="1.1" Color="Blue" />
         </LinearGradientBrush>
     </ContentPage.Background>
 
-    <VerticalStackLayout 
-        VerticalOptions="CenterAndExpand"
+    <VerticalStackLayout
         Padding="10"
-        Spacing="10">
+        Spacing="10"
+        VerticalOptions="CenterAndExpand">
 
-        <Image
-             Source="hotel.png"
-             HeightRequest="100" />
+        <Image HeightRequest="100" Source="hotel.png" />
 
         <Label
-            Text="Cálculo da Diária"
             FontFamily="Montserrat"
             FontSize="40"
             HorizontalOptions="Center"
+            Text="Cálculo da Diária"
             TextColor="{StaticResource Magenta}" />
 
         <Frame Padding="10">
             <VerticalStackLayout>
-                <Grid RowDefinitions="Auto, Auto"
-                      ColumnDefinitions="*, *, 2*">
+                <Grid ColumnDefinitions="*, *, 2*" RowDefinitions="Auto, Auto">
 
-                    <Label Grid.Row="0" Grid.Column="0"
-                           Text="Adultos" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Text="Adultos" />
 
-                    <Label Grid.Row="0" Grid.Column="1"
-                           TextColor="{StaticResource Primary}"
-                           Text="{Binding Value}"
-                           BindingContext="{x:Reference stp_adultos}" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        BindingContext="{x:Reference stp_adultos}"
+                        Text="{Binding Value}"
+                        TextColor="{StaticResource Primary}" />
 
-                    <Stepper Grid.Row="0" Grid.Column="2"
-                             x:Name="stp_adultos"
-                             Minimum="0"
-                             Maximum="10"
-                             Increment="1" />
+                    <Stepper
+                        x:Name="stp_adultos"
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        Increment="1"
+                        Maximum="10"
+                        Minimum="0" />
 
-                    
-                    <Label Grid.Row="1" Grid.Column="0"
-                           Text="Crianças" />
 
-                    <Label Grid.Row="1" Grid.Column="1"
-                           TextColor="{StaticResource Primary}"
-                           Text="{Binding Value}"
-                           BindingContext="{x:Reference stp_criancas}" />
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Text="Crianças" />
 
-                    <Stepper Grid.Row="1" Grid.Column="2"
-                             x:Name="stp_criancas"
-                             Minimum="0"
-                             Maximum="10"
-                             Increment="1" />
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        BindingContext="{x:Reference stp_criancas}"
+                        Text="{Binding Value}"
+                        TextColor="{StaticResource Primary}" />
+
+                    <Stepper
+                        x:Name="stp_criancas"
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        Increment="1"
+                        Maximum="10"
+                        Minimum="0" />
                 </Grid>
 
-                <Frame Padding="10"  Margin="10">
+                <Frame Margin="10" Padding="10">
                     <VerticalStackLayout>
 
-                        <Label Text="Escolha sua Suíte"
-                                    TextColor="{StaticResource Primary}" />
+                        <Label Text="Escolha sua Suíte" TextColor="{StaticResource Primary}" />
 
-                        <Picker x:Name="pck_quarto"
-                                     Title="Selecione sua acomodação"
-                                     HorizontalOptions="Center"
-                                     ItemDisplayBinding="{Binding Descricao}" />
+                        <Picker
+                            x:Name="pck_quarto"
+                            Title="Selecione sua acomodação"
+                            HorizontalOptions="Center"
+                            ItemDisplayBinding="{Binding Descricao}" />
 
                     </VerticalStackLayout>
                 </Frame>
 
-                <Frame Padding="10" Margin="10">
-                    
+                <Frame Margin="10" Padding="10">
+
                     <VerticalStackLayout Spacing="10">
-                        <Label Text="Período da Estadia" 
-                               FontSize="Subtitle"
-                               TextColor="{StaticResource Primary}"/>
+                        <Label
+                            FontSize="Subtitle"
+                            Text="Período da Estadia"
+                            TextColor="{StaticResource Primary}" />
 
                         <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
                             <Label Text="Check-In" />
-                            <DatePicker x:Name="dtpck_checkin"
-                                        DateSelected="dtpck_checkin_DateSelected"
-                                        Format="dd/MM/yyyy" />
+                            <DatePicker
+                                x:Name="dtpck_checkin"
+                                DateSelected="dtpck_checkin_DateSelected"
+                                Format="dd/MM/yyyy" />
                         </HorizontalStackLayout>
 
                         <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
                             <Label Text="Check-Out" />
-                            <DatePicker x:Name="dtpck_checkout"
-                                        Format="dd/MM/yyyy" />
+                            <DatePicker x:Name="dtpck_checkout" Format="dd/MM/yyyy" />
                         </HorizontalStackLayout>
 
                     </VerticalStackLayout>
 
                 </Frame>
 
-                <Button Text="Avançar" 
-                        HorizontalOptions="Center"
-                        TextColor="NavajoWhite"
-                        Clicked="Button_Clicked"  />
+                <Button
+                    Clicked="Button_Clicked"
+                    HorizontalOptions="Center"
+                    Text="Avançar"
+                    TextColor="NavajoWhite" />
 
             </VerticalStackLayout>
         </Frame>
