@@ -23,7 +23,7 @@ public partial class ContratacaoHospedagem : ContentPage
         dtpck_checkout.MinimumDate = dtpck_checkin.Date.AddDays(1);
         dtpck_checkout.MaximumDate = dtpck_checkin.Date.AddMonths(6);
     }
-
+    
     private async void Button_Clicked(object sender, EventArgs e)
     {
         try
